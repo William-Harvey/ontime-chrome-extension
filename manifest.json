@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "OnTime — Meeting reminders",
   "version": "1.0.0",
-  "description": "Meeting reminders you notice: a clear daily schedule, escalating alerts with sound, and one-click joining. Works with Google Calendar, Outlook and iCloud.",
+  "description": "Meeting reminders, daily schedule, escalating alerts with sound, and one-click joining. Works with Google, Outlook and iCloud.",
   "minimum_chrome_version": "120",
   "permissions": [
     "storage",
@@ -38,7 +38,6 @@
   "content_security_policy": {
     "extension_pages": "script-src 'self'; object-src 'none'; base-uri 'none'"
   },
-  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAsjlMuUOvILx/MDQY9P4CaLasGEOIz9FnFUkoeCl7o0ja34//NRBTzm9o1cL8VJzb5GV5X5AR8GHuBZvKQSShXYJ5IIw+HXLCp7eRiQD6Z63zm4ahuEz1gHP+X/+KY0G9Cuo7Y13IqmS3IgYivLQltQVcTTmLPYapNle6vFZelqCjBqEK96Ztl8LxFHJooRbFn+K1VQXtlOGlLoBIKPusp7P4HeS/6I0HocHzcOHU3r1qXdmIlDtPzo/gWaOapYogEC++ZNfpS7gRQlUVOU9V2ffeglR36mYj7Oe1h9L2OkH42Q9IZTMlWRS465J9zmqnKEnGWlJ/9X4zcufBRLspnQIDAQAB",
   "optional_host_permissions": [
     "https://calendar.google.com/*",
     "https://outlook.office365.com/*",

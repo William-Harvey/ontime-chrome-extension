@@ -9,9 +9,9 @@ Calendar links (Google, Outlook, iCloud), reminders, sound and notifications nee
 ## 1. Create the store item and get its ID
 
 1. Register at the [Chrome Web Store Developer Dashboard](https://chrome.google.com/webstore/devconsole) (one-time fee).
-2. Run `npm run package`. This creates `dist/ontime-<version>.zip` with only runtime files, and removes the development `key` field from the manifest (the store rejects uploads that contain it).
+2. Run `npm run package`. This creates `dist/ontime-<version>.zip` with only runtime files. Upload that zip, not a zip of the whole folder: the store rejects a `key` field in the manifest, and the script removes one if present.
 3. Upload the zip as a new item and save it as a draft. Note the **item ID**. This is the extension ID your users will have.
-4. Optional, for local testing with Google sign-in: in the dashboard, open **Package → View public key** and replace the `key` value in `manifest.json` with it. Your unpacked copy then has the same ID as the store version, so one OAuth client works for both.
+4. Optional, for local testing with Google sign-in: in the dashboard, open **Package → View public key** and add it to your local `manifest.json` as `"key": "…"`. Your unpacked copy then has the same ID as the store version, so one OAuth client works for both. Never commit or upload that line; `npm run package` strips it.
 
 ## 2. Set up Google sign-in (optional but recommended)
 
