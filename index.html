@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OnTime — Meeting workspace</title><link rel="stylesheet" href="styles.css"></head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    <a class="brand" href="#overview"><span class="brand-mark">◷</span><span>OnTime<span class="brand-sub">MEETING REMINDERS</span></span></a>
+    <div class="nav-caption">MENU</div>
+    <nav aria-label="Main navigation">
+      <a href="#overview" data-nav="overview"><span>▦</span> Overview</a>
+      <a href="#connections" data-nav="connections"><span>⇄</span> Connections</a>
+      <a href="#settings" data-nav="settings"><span>⚙</span> Settings</a>
+      <a href="#help" data-nav="help"><span>?</span> Help</a>
+    </nav>
+    <div class="sidebar-note"><span class="tiny-dot"></span> Built around your day<p>A clear schedule.<br>A reminder you notice.</p></div>
+    <div class="sidebar-bottom"><div>OnTime<small id="version-label">Chrome extension</small></div></div>
+  </aside>
+  <main>
+    <header class="topbar"><div class="breadcrumb">OnTime <span>/</span> <strong id="crumb">Overview</strong></div><div class="header-actions"><span id="mode-pill" class="pill neutral">Not connected</span><button id="expand" class="icon-button" title="Open full workspace" aria-label="Open full workspace">↗</button></div></header>
+    <div class="main-content">
+
+      <section id="overview-view" data-view="overview">
+        <div class="page-heading"><div><div class="eyebrow" id="today-label">YOUR WORKING DAY</div><h1>Stay ahead of your day.</h1><p>Your meetings, with a little more peace of mind.</p></div></div>
+        <div id="message" class="notice" role="status" hidden></div>
+        <div id="active-banner" class="active-banner" hidden><div><strong>A meeting needs your attention</strong><small id="active-label"></small></div><button class="button primary" id="show-reminder">Open reminder ↗</button></div>
+        <div class="summary-grid">
+          <div class="summary-card"><span>Meetings today</span><strong id="meeting-count">—</strong><small id="meeting-caption">Connect your calendar to begin</small></div>
+          <div class="summary-card"><span>Next meeting</span><strong id="next-countdown">—</strong><small id="next-caption">Your next meeting will appear here</small></div>
+          <div class="summary-card"><span>Reminder status</span><strong class="status-large" id="reminder-status"><i></i> Ready</strong><small id="reminder-caption">10 min · 2 min · at start</small></div>
+        </div>
+        <div class="dashboard-grid">
+          <div class="schedule-column">
+            <article class="next-card" id="next-card"><div class="next-top"><span class="eyebrow">UP NEXT</span><span class="pill" id="next-type">Calendar</span></div><div id="next-content"></div><div class="next-footer"><span id="next-reminders">Reminders tailored to your day</span><span class="subtle-icon">◷</span></div></article>
+            <section class="panel agenda"><div class="panel-heading"><div><h2>Your schedule</h2><p id="agenda-subtitle">Today and the next seven days</p></div><span class="pill neutral" id="agenda-count">0 meetings</span></div><div id="agenda-list"></div></section>
+          </div>
+          <aside class="right-column">
+            <section class="panel"><div class="panel-heading"><h2>Alert sequence</h2><span class="live-dot"></span></div><div class="sequence"><div><span class="step-number">1</span><section><strong id="lead-label">10 minutes before</strong><p>Desktop notification &amp; chime</p></section></div><div><span class="step-number">2</span><section><strong id="urgent-label">2 minutes before</strong><p>Prominent reminder window</p></section></div><div id="final-step"><span class="step-number">3</span><section><strong id="final-label">At the start</strong><p>Repeat until acknowledged*</p></section></div></div><p class="footnote">*Sound repeats for up to two minutes.</p><a class="panel-link" href="#settings">Customise alerts <span>→</span></a></section>
+            <section class="panel connection-panel"><div class="panel-heading"><h2>Calendar connections</h2><span class="google-mark">⇄</span></div><strong id="connection-title">No calendars yet</strong><p id="connection-copy">Connect Google Calendar, Outlook or iCloud.</p><a class="button full" href="#connections" id="manage-connections">Add a calendar</a><button id="refresh" class="button full connection-secondary" hidden>↻ Refresh calendars</button><small id="sync-status">Read-only access · no calendar edits</small></section>
+            <div class="quiet-card"><div><strong>Need a quiet hour?</strong><p>Pause reminders for 60 minutes.</p></div><button id="pause" class="button small">Pause</button></div>
+          </aside>
+        </div>
+        <footer class="page-footer"><span>Meeting details stay in this browser. OnTime has no server.</span><span>Chrome must be running for alerts.</span></footer>
+      </section>
+
+      <section id="connections-view" data-view="connections" hidden>
+        <div class="page-heading"><div><div class="eyebrow">YOUR CALENDARS</div><h1>Connections</h1><p>Choose which calendars OnTime reminds you about. Access is read-only.</p></div><a class="button" href="#help">How to connect ?</a></div>
+        <div class="settings-layout">
+          <div>
+            <section class="panel settings-panel" id="google-panel" hidden><div class="panel-heading"><div><h2>Google Calendar</h2><p>Sign in with Google. Changes appear within a minute.</p></div><span class="pill neutral" id="google-pill">Not connected</span></div>
+              <div id="calendar-options"></div>
+              <button id="connect" class="button primary full">Connect with Google</button>
+              <button id="save-calendars" class="button full" hidden>Save calendar selection</button>
+              <button id="disconnect-google" class="text-button danger" hidden>Disconnect Google account</button>
+            </section>
+            <section class="panel settings-panel"><div class="panel-heading"><div><h2>Add a calendar link</h2><p>Works with Google Calendar, Outlook and iCloud. Updates every five minutes.</p></div></div>
+              <form id="feed-form">
+                <label>Calendar provider<select id="feed-provider"><option value="google">Google Calendar</option><option value="outlook">Outlook / Microsoft 365</option><option value="icloud">Apple iCloud</option></select></label>
+                <ol class="provider-steps" id="provider-steps"></ol>
+                <label>Calendar name<input id="feed-name" placeholder="e.g. Work" maxlength="80"></label>
+                <label>Calendar link<input id="feed-url" type="password" placeholder="Paste the link here" autocomplete="off" spellcheck="false" required></label>
+                <button class="button primary full" id="add-feed" type="submit">Add calendar</button>
+              </form>
+              <p class="footnote feed-note">Treat this link like a password: anyone who has it can see that calendar. It is stored only in this browser. Chrome will ask you to allow OnTime to read from the calendar provider.</p>
+            </section>
+          </div>
+          <div>
+            <section class="panel settings-panel"><div class="panel-heading"><div><h2>Connected calendars</h2><p id="connected-summary">Nothing connected yet.</p></div></div><div id="feed-list"></div></section>
+            <section class="help-card"><strong>Remove everything</strong><p>Disconnect every calendar and clear all meeting details stored by OnTime in this browser. Your reminder settings are kept.</p><button id="disconnect" class="text-button danger" disabled>Disconnect all &amp; clear meeting data</button></section>
+          </div>
+        </div>
+      </section>
+
+      <section id="settings-view" data-view="settings" hidden>
+        <div class="page-heading"><div><div class="eyebrow">MAKE IT WORK FOR YOU</div><h1>Reminder settings</h1><p>Choose how—and when—OnTime gets your attention.</p></div><a class="button" href="#overview">← Overview</a></div>
+        <div class="settings-layout">
+          <form id="settings-form" class="panel settings-panel"><div class="panel-heading"><div><h2>Timing &amp; delivery</h2><p>Up to three reminders, with a clear way to respond.</p></div></div>
+            <div class="timing-grid"><label>First reminder<select name="lead"><option value="5">5 minutes before</option><option value="10">10 minutes before</option><option value="15">15 minutes before</option><option value="30">30 minutes before</option><option value="60">1 hour before</option></select></label><label>Second reminder<select name="urgent"><option value="1">1 minute before</option><option value="2">2 minutes before</option><option value="3">3 minutes before</option></select></label></div>
+            <div class="third-reminder"><label class="inline-check"><input type="checkbox" name="final"> Third reminder</label><select name="finalAt" aria-label="Third reminder time"><option value="1">1 minute before</option><option value="0">At the start</option><option value="-1">1 minute after the start</option><option value="-2">2 minutes after the start</option></select></div>
+            <label class="setting-row"><span><strong>Desktop notifications</strong><small>A system notification with the meeting details.</small></span><input type="checkbox" name="notifications" role="switch"></label>
+            <label class="setting-row"><span><strong>Prominent reminder window</strong><small>Open a separate window at the second and third reminders.</small></span><input type="checkbox" name="window" role="switch"></label>
+            <label class="setting-row"><span><strong>Reminder bar on web pages</strong><small>A bar along the bottom of every tab: green at the first reminder, flashing orange from the second. Close it with ×. Chrome will ask to allow OnTime on all sites; it never reads the pages. Not shown on Chrome’s own pages or the Chrome Web Store.</small></span><input type="checkbox" name="tabBar" role="switch"></label>
+            <label class="setting-row"><span><strong>Play a reminder sound</strong><small>Choose a sound below and preview it.</small></span><input type="checkbox" name="sound" role="switch"></label>
+            <div class="sound-row"><label>Sound<select name="tone"><option value="chime">Chime</option><option value="bell">Bell</option><option value="marimba">Marimba</option><option value="beeps">Beeps</option><option value="alarm">Alarm</option></select></label><button type="button" class="button" id="preview-sound">▶ Preview</button></div>
+            <label class="volume-row">Sound volume <input type="range" min="0" max="100" name="volume"><output id="volume-value">55%</output></label>
+            <label class="setting-row"><span><strong>Repeat urgent sounds</strong><small>Every 20 seconds, for up to two minutes.</small></span><input type="checkbox" name="repeat" role="switch"></label>
+            <label class="setting-row"><span><strong>Speak the reminder</strong><small>Read the meeting title aloud using your system’s voice.</small></span><input type="checkbox" name="speech" role="switch"></label>
+            <label class="setting-row"><span><strong>Keep notification titles private</strong><small>Hide titles in system notifications, speech and toolbar text.</small></span><input type="checkbox" name="hideTitles" role="switch"></label>
+            <div class="form-footer"><span id="save-status" role="status">Changes apply when saved.</span><button class="button primary" type="submit">Save settings</button></div>
+          </form>
+          <div>
+            <section class="help-card"><strong>Check your alerts once.</strong><p>Send a test reminder to confirm you see the window, hear the chime and get a desktop notification. If not, allow Chrome notifications in your computer’s settings. Focus or Do Not Disturb can hide notifications. Reminders need Chrome to be running and the computer awake.</p><button class="button" id="settings-test">♫ Send a test reminder</button></section>
+          </div>
+        </div>
+      </section>
+
+      <section id="help-view" data-view="help" hidden>
+        <div class="page-heading"><div><div class="eyebrow">HELP</div><h1>Connecting your calendars</h1><p>OnTime reads your calendar. It never changes it.</p></div><a class="button" href="#connections">Go to Connections →</a></div>
+        <div class="help-layout">
+          <section class="panel settings-panel help-article" id="help-google-signin" hidden><h2>Google Calendar — sign in (recommended for Google)</h2><ol><li>Open <a href="#connections">Connections</a> and select <strong>Connect with Google</strong>.</li><li>Choose your Google account and allow OnTime to <em>view</em> your calendars.</li><li>Tick the calendars you want reminders for, then select <strong>Save calendar selection</strong>.</li></ol><p class="footnote">Changes appear within a minute. Work or school accounts may need an administrator to allow OnTime. One Google account per Chrome profile.</p></section>
+          <section class="panel settings-panel help-article"><h2>Google Calendar — calendar link</h2><ol><li>On a computer, open <strong>calendar.google.com</strong>.</li><li>Select the gear icon → <strong>Settings</strong>.</li><li>Under <strong>Settings for my calendars</strong> on the left, select the calendar.</li><li>Select <strong>Integrate calendar</strong>.</li><li>Copy <strong>Secret address in iCal format</strong>. Do not use the public address, and do not make the calendar public.</li><li>In OnTime, open <a href="#connections">Connections</a>, choose <strong>Google Calendar</strong>, paste the link and select <strong>Add calendar</strong>. Select <strong>Allow</strong> when Chrome asks.</li></ol><p class="footnote">If the secret address is missing, your organisation has turned it off. Use Google sign-in instead, if available.</p></section>
+          <section class="panel settings-panel help-article"><h2>Outlook / Microsoft 365</h2><ol><li>Open <strong>Outlook on the web</strong> (outlook.office.com for work/school, outlook.live.com for personal accounts).</li><li>Select the gear icon → <strong>Calendar</strong> → <strong>Shared calendars</strong>.</li><li>Under <strong>Publish a calendar</strong>, choose the calendar and <strong>Can view all details</strong>, then select <strong>Publish</strong>.</li><li>Copy the <strong>ICS</strong> link (not the HTML link).</li><li>In OnTime, open <a href="#connections">Connections</a>, choose <strong>Outlook</strong>, paste the link and select <strong>Add calendar</strong>. Select <strong>Allow</strong> when Chrome asks.</li></ol><p class="footnote">If you choose “Can view when I’m busy”, meetings appear without titles or join links. If Publish a calendar is missing, your organisation has turned it off. Outlook can take a while to update a published calendar.</p></section>
+          <section class="panel settings-panel help-article"><h2>Apple iCloud</h2><ol><li>On a Mac: open <strong>Calendar</strong>, Control-click the iCloud calendar → <strong>Share Calendar…</strong>, tick <strong>Public Calendar</strong> and copy the link. Or on iCloud.com: open Calendar, select the share icon next to the calendar, turn on <strong>Public Calendar</strong> and <strong>Copy Link</strong>.</li><li>In OnTime, open <a href="#connections">Connections</a>, choose <strong>Apple iCloud</strong>, paste the link (it starts with <code>webcal://</code>) and select <strong>Add calendar</strong>. Select <strong>Allow</strong> when Chrome asks.</li></ol><p class="footnote">iCloud calls this a public calendar: anyone with the link can view it, but it is not listed or searchable. Turning Public Calendar off later stops OnTime receiving updates.</p></section>
+          <section class="panel settings-panel help-article"><h2>Good to know</h2><ul><li><strong>Keep links private.</strong> A calendar link works like a password. If one is exposed, reset or unpublish it in your calendar app, then remove it from OnTime and add the new link.</li><li><strong>Connect each calendar once.</strong> Adding the same calendar by sign-in and by link can show an old copy of a deleted meeting.</li><li><strong>Update timing.</strong> Calendar links refresh every five minutes, and providers can delay updates further. Select <em>Refresh calendars</em> on the Overview to check now.</li><li><strong>What is skipped.</strong> All-day events and cancelled meetings never trigger reminders. With Google sign-in, meetings you declined are skipped too; calendar links cannot tell OnTime which invitations you declined.</li><li><strong>Removing a calendar</strong> deletes its link and meetings from OnTime and gives back Chrome’s access to that provider.</li></ul></section>
+          <section class="panel settings-panel help-article"><h2>Troubleshooting</h2><ul><li><strong>“Paste the private iCal link…”</strong> — the link is not one OnTime recognises. Copy it again from the steps above. Use the iCal/ICS address, not a web page link.</li><li><strong>“Chrome did not allow OnTime…”</strong> — add the calendar again and choose Allow in Chrome’s prompt.</li><li><strong>“This calendar link no longer works”</strong> — the link was reset or unpublished. Remove it and add the new link.</li><li><strong>No reminders appear</strong> — send a test reminder from Settings, allow Chrome notifications in your computer’s settings, and check Focus / Do Not Disturb.</li></ul></section>
+        </div>
+      </section>
+
+    </div>
+  </main>
+</div>
+<div class="toast" id="toast" role="status" hidden></div>
+<script type="module" src="app.js"></script>
+</body></html>
