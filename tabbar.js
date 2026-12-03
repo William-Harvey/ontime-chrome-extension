@@ -10,17 +10,19 @@
     host.style.cssText = 'all:initial;position:fixed;left:0;right:0;bottom:0;z-index:2147483647;display:block';
     root = host.attachShadow({mode: 'closed'});
     root.innerHTML = `<style>
-      .bar{display:flex;align-items:center;gap:14px;padding:10px 16px;font:600 14px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;color:#fff;box-shadow:0 -4px 18px rgba(0,0,0,.18)}
+      .bar{display:grid;grid-template-columns:36px 1fr 36px;align-items:center;padding:9px 12px;font:600 14px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;color:#fff;box-shadow:0 -4px 18px rgba(0,0,0,.18)}
+      .content{grid-column:2;display:flex;justify-content:center;align-items:center;gap:12px;min-width:0}
+      .sep{opacity:.55;font-weight:400}
       .first{background:#15803d}
       .second{background:#c2410c;animation:flash 1s steps(1,end) infinite}
       @keyframes flash{50%{background:#9a3412}}
       @media (prefers-reduced-motion:reduce){.second{animation:none}}
-      .mark{font-size:16px}.brand{opacity:.85;font-weight:500}
-      .label{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-      .time{font-variant-numeric:tabular-nums}
-      button{all:unset;cursor:pointer;width:28px;height:28px;border-radius:6px;text-align:center;font-size:20px;line-height:28px}
+      .brand{opacity:.9;font-weight:500;white-space:nowrap}
+      .label{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+      .time{font-variant-numeric:tabular-nums;white-space:nowrap}
+      button{all:unset;cursor:pointer;width:28px;height:28px;border-radius:6px;text-align:center;font-size:20px;line-height:28px;grid-column:3;justify-self:end}
       button:hover{background:rgba(255,255,255,.2)}button:focus-visible{outline:2px solid #fff}
-    </style><div class="bar" role="status"><span class="mark" aria-hidden="true">◷</span><span class="brand">OnTime</span><span class="label"></span><span class="time"></span><button type="button" aria-label="Close OnTime reminder bar" title="Close">×</button></div>`;
+    </style><div class="bar" role="status"><div class="content"><span class="brand">◷ OnTime</span><span class="sep" aria-hidden="true">|</span><span class="label"></span><span class="sep" aria-hidden="true">|</span><span class="time"></span></div><button type="button" aria-label="Close OnTime reminder bar" title="Close">×</button></div>`;
     bar = root.querySelector('.bar'); label = root.querySelector('.label'); countdown = root.querySelector('.time');
     root.querySelector('button').addEventListener('click', () => {
       if (!current) return;
